@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dumex Painting — Barrie, ON | Professional Painting Contractors</title>
+<meta name="description" content="Dumex Painting — Barrie's trusted painting contractors. Interior, exterior, commercial painting & color consulting.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1a1a2e;background:#fafafa;line-height:1.6;overflow-x:hidden}
+
+/* ===== TYPOGRAPHY ===== */
+h1,h2,h3{font-weight:800;line-height:1.15;letter-spacing:-0.02em}
+h1{font-size:clamp(2.4rem,5vw,4.2rem)}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.5rem}
+h3{font-size:clamp(1.2rem,2.5vw,1.5rem)}
+.section-label{text-transform:uppercase;letter-spacing:0.2em;font-size:0.8rem;font-weight:700;color:#e07a5f;margin-bottom:0.5rem}
+
+/* ===== GEOMETRIC BACKGROUND PATTERNS ===== */
+.geo-pattern{position:relative;overflow:hidden}
+.geo-pattern::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(135deg,transparent 48%,rgba(224,122,95,0.07) 48%,rgba(224,122,95,0.07) 52%,transparent 52%),
+    linear-gradient(225deg,transparent 48%,rgba(61,90,128,0.05) 48%,rgba(61,90,128,0.05) 52%,transparent 52%);
+  background-size:120px 120px;
+}
+
+/* ===== NAVIGATION ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,26,46,0.95);backdrop-filter:blur(12px);padding:0.8rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #e07a5f}
+.nav-logo{font-size:1.5rem;font-weight:900;color:#fafafa;letter-spacing:-0.03em}
+.nav-logo span{color:#e07a5f}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:#ccc;text-decoration:none;font-weight:600;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.08em;transition:color 0.25s;position:relative}
+.nav-links a:hover{color:#e07a5f}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#e07a5f;transition:width 0.3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:#e07a5f;color:#fff!important;padding:0.5rem 1.2rem;border-radius:4px;transition:background 0.3s!important}
+.nav-cta:hover{background:#c96a52!important}
+.nav-cta::after{display:none!important}
+.mobile-toggle{display:none;background:none;border:none;color:#fafafa;font-size:1.8rem;cursor:pointer}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%);color:#fafafa;padding:6rem 2rem 4rem}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero h1{margin-bottom:0.5rem}
+.hero h1 .accent{color:#e07a5f;display:block;font-size:clamp(1.6rem,3.5vw,2.5rem)}
+.hero .subtitle{font-size:clamp(1.1rem,2vw,1.4rem);color:#ccc;margin-bottom:2rem;max-width:500px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:0.85rem 2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;border:none;cursor:pointer;text-decoration:none;display:inline-block;font-size:0.9rem;transition:all 0.3s;border-radius:4px}
+.btn-primary{background:#e07a5f;color:#fff}
+.btn-primary:hover{background:#c96a52;transform:translateY(-2px);box-shadow:0 8px 25px rgba(224,122,95,0.35)}
+.btn-outline{background:transparent;color:#fafafa;border:2px solid #fafafa}
+.btn-outline:hover{background:#fafafa;color:#1a1a2e;transform:translateY(-2px)}
+.hero-visual{position:absolute;right:0;top:0;bottom:0;width:45%;z-index:1;overflow:hidden}
+.hero-visual img{width:100%;height:100%;object-fit:cover;opacity:0.55;filter:grayscale(30%)}
+.hero-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1a1a2e 0%,transparent 50%,rgba(26,26,46,0.3) 100%)}
+/* Geometric accent shapes */
+.hero-geo{position:absolute;pointer-events:none;z-index:0}
+.hero-geo-1{top:15%;left:5%;width:180px;height:180px;border:3px solid rgba(224,122,95,0.25);transform:rotate(45deg);border-radius:8px}
+.hero-geo-2{bottom:20%;right:35%;width:100px;height:100px;background:rgba(238,155,0,0.12);transform:rotate(15deg);border-radius:4px}
+.hero-geo-3{top:30%;right:10%;width:60px;height:60px;border:2px solid rgba(250,250,250,0.15);border-radius:50%}
+
+/* ===== SECTION COMMON ===== */
+section{padding:6rem 2rem;position:relative}
+.section-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{position:relative;display:inline-block}
+.section-header h2::after{content:'';display:block;width:60px;height:4px;background:#e07a5f;margin:1rem auto 0}
+
+/* ===== SERVICES ===== */
+#services{background:#fff}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.service-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);transition:transform 0.4s,box-shadow 0.4s;position:relative;border:1px solid #eee}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 16px 40px rgba(0,0,0,0.12)}
+.service-card-img{height:220px;overflow:hidden;position:relative}
+.service-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+.service-card:hover .service-card-img img{transform:scale(1.08)}
+.service-card-body{padding:1.5rem}
+.service-card-body h3{margin-bottom:0.5rem}
+.service-card-body p{color:#555;font-size:0.95rem}
+.service-icon{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;font-size:1.3rem;margin-bottom:1rem}
+.icon-interior{background:#e07a5f20;color:#e07a5f}
+.icon-exterior{background:#3d5a8020;color:#3d5a80}
+.icon-commercial{background:#ee9b0020;color:#ee9b00}
+.icon-color{background:#606c3820;color:#606c38}
+
+/* ===== ABOUT ===== */
+#about{background:#f4f1de;position:relative}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-text h2{margin-bottom:1rem}
+.about-text .lead{font-size:1.2rem;color:#e07a5f;font-weight:600;margin-bottom:1rem}
+.about-text p{color:#444;margin-bottom:1rem}
+.about-stats{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-number{font-size:2.5rem;font-weight:900;color:#e07a5f;line-height:1}
+.stat-label{font-size:0.85rem;color:#666;text-transform:uppercase;letter-spacing:0.1em;margin-top:0.3rem}
+.about-image{position:relative}
+.about-image img{width:100%;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.12)}
+.about-image::before{content:'';position:absolute;top:-15px;left:-15px;width:100%;height:100%;border:3px solid #e07a5f;border-radius:8px;z-index:-1}
+/* Geo accent */
+#about::after{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(224,122,95,0.08) 0%,transparent 70%);pointer-events:none}
+
+/* ===== CONTACT ===== */
+#contact{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);color:#fafafa}
+#contact .section-header h2::after{background:#ee9b00}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-info h3{font-size:1.6rem;margin-bottom:1rem}
+.contact-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contact-detail i{font-size:1.4rem;color:#e07a5f;margin-top:3px;width:24px;text-align:center}
+.contact-detail .label{font-weight:700;color:#ee9b00;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.1em}
+.contact-detail .value{font-size:1.1rem}
+.contact-detail a{color:#fafafa;text-decoration:none;transition:color 0.25s}
+.contact-detail a:hover{color:#e07a5f}
+.contact-phone{font-size:1.8rem!important;font-weight:900;color:#e07a5f!important}
+.contact-form{background:rgba(255,255,255,0.05);padding:2rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1)}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-weight:600;margin-bottom:0.4rem;font-size:0.9rem;color:#ccc}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.8rem 1rem;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fafafa;border-radius:4px;font-size:1rem;font-family:inherit;transition:border-color 0.3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:#e07a5f}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group select option{background:#1a1a2e;color:#fafafa}
+.btn-submit{width:100%;background:#e07a5f;color:#fff;padding:0.9rem;font-size:1rem;cursor:pointer}
+.btn-submit:hover{background:#c96a52}
+
+/* ===== FOOTER ===== */
+footer{background:#111;color:#888;text-align:center;padding:2rem;font-size:0.85rem}
+footer a{color:#e07a5f;text-decoration:none}
+.footer-geo{display:flex;justify-content:center;gap:1rem;margin-bottom:1rem}
+.footer-geo span{width:12px;height:12px;display:inline-block;border-radius:2px;transform:rotate(45deg)}
+.footer-geo span:nth-child(1){background:#e07a5f}
+.footer-geo span:nth-child(2){background:#3d5a80}
+.footer-geo span:nth-child(3){background:#ee9b00}
+.footer-geo span:nth-child(4){background:#606c38}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-visual{width:100%;opacity:0.3}
+  .hero-visual::after{background:linear-gradient(0deg,#1a1a2e 0%,transparent 60%)}
+  .about-grid{grid-template-columns:1fr}
+  .about-image{order:-1;max-width:500px;margin:0 auto}
+  .contact-grid{grid-template-columns:1fr}
+  .nav-links{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(26,26,46,0.98);flex-direction:column;padding:2rem;gap:1.5rem;text-align:center;border-bottom:3px solid #e07a5f}
+  .nav-links.active{display:flex}
+  .mobile-toggle{display:block}
+  section{padding:4rem 1.2rem}
+  .hero{padding:5rem 1.2rem 3rem}
+}
+@media(max-width:600px){
+  .hero h1{font-size:2rem}
+  .services-grid{grid-template-columns:1fr}
+  .about-stats{gap:1.5rem}
+  .stat-number{font-size:2rem}
+  .contact-phone{font-size:1.3rem!important}
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp 0.8s ease-out forwards}
+.animate-delay-1{animation-delay:0.15s;opacity:0}
+.animate-delay-2{animation-delay:0.3s;opacity:0}
+.animate-delay-3{animation-delay:0.45s;opacity:0}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <div class="nav-logo">DUMEX<span>.</span></div>
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero geo-pattern" id="home">
+  <div class="hero-geo hero-geo-1"></div>
+  <div class="hero-geo hero-geo-2"></div>
+  <div class="hero-geo hero-geo-3"></div>
+  <div class="hero-content animate">
+    <p class="section-label">Barrie, Ontario</p>
+    <h1>Precision Painting<span class="accent">That Transforms Spaces</span></h1>
+    <p class="subtitle">Dumex Painting brings over two decades of craftsmanship to every project — residential, commercial, interior, and exterior. We don't just paint walls; we craft experiences.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paint-roller"></i>&nbsp; Get Free Estimate</a>
+      <a href="#services" class="btn btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1578301978018-3005759f48f7?w=900&fit=crop&fm=webp" alt="Professional painter at work" loading="eager">
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header animate">
+      <p class="section-label">What We Do</p>
+      <h2>Our Services</h2>
+      <p style="max-width:600px;margin:0 auto;color:#666">From a single accent wall to full commercial build-outs, we deliver flawless finishes backed by meticulous preparation.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Interior Painting -->
+      <div class="service-card animate animate-delay-1">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&fit=crop&fm=webp" alt="Interior painting" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon icon-interior"><i class="fa-solid fa-house"></i></div>
+          <h3>Interior Painting</h3>
+          <p>Transform your living spaces with precision-cut lines, smooth roller finishes, and premium low-VOC paints. Walls, ceilings, trim, and cabinetry — every surface treated with care.</p>
+        </div>
+      </div>
+      <!-- Exterior Painting -->
+      <div class="service-card animate animate-delay-2">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=600&fit=crop&fm=webp" alt="Exterior painting" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon icon-exterior"><i class="fa-solid fa-sun"></i></div>
+          <h3>Exterior Painting</h3>
+          <p>Weather-resistant coatings, thorough surface prep, and attention to architectural detail. We protect and beautify your home's exterior against Ontario's demanding seasons.</p>
+        </div>
+      </div>
+      <!-- Commercial -->
+      <div class="service-card animate animate-delay-2">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&fit=crop&fm=webp" alt="Commercial painting" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon icon-commercial"><i class="fa-solid fa-building"></i></div>
+          <h3>Commercial Painting</h3>
+          <p>Minimal disruption, maximum impact. Offices, retail spaces, restaurants, and industrial facilities — we work around your schedule with efficiency and professionalism.</p>
+        </div>
+      </div>
+      <!-- Color Consulting -->
+      <div class="service-card animate animate-delay-3">
+        <div class="service-card-img">
+          <img src="https://images.unsplash.com/photo-1502691876148-a84978e59af8?w=600&fit=crop&fm=webp" alt="Color consulting" loading="lazy">
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon icon-color"><i class="fa-solid fa-palette"></i></div>
+          <h3>Color Consulting</h3>
+          <p>Not sure which shade suits your space? Our color experts guide you through palettes, lighting considerations, and current trends to find the perfect palette for your vision.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="geo-pattern">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text animate">
+        <p class="section-label">Who We Are</p>
+        <h2>Craftsmanship<br>You Can Trust</h2>
+        <p class="lead">Barrie's premier painting contractor since 2003.</p>
+        <p>Dumex Painting was founded on a simple belief: every surface deserves the same care and precision you'd give a canvas. What started as a one-brush operation has grown into Barrie's most trusted painting company — serving hundreds of homeowners and businesses across Simcoe County.</p>
+        <p>We invest in ongoing training, premium materials from Benjamin Moore and Sherwin-Williams, and the industry's best equipment. Our crew is fully insured, WSIB-covered, and committed to leaving every job site cleaner than we found it.</p>
+        <div class="about-stats">
+          <div class="stat-item"><div class="stat-number">20+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-item"><div class="stat-number">1,500+</div><div class="stat-label">Projects Done</div></div>
+          <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Satisfaction</div></div>
+        </div>
+      </div>
+      <div class="about-image animate animate-delay-1">
+        <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=700&fit=crop&fm=webp" alt="Dumex Painting craftsmanship" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header animate">
+      <p class="section-label" style="color:#ee9b00">Get In Touch</p>
+      <h2>Let's Talk About Your Project</h2>
+      <p style="max-width:600px;margin:0 auto;color:#aaa">Free estimates. No obligation. We'll assess your project and provide a detailed, transparent quote — usually within 48 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info animate animate-delay-1">
+        <h3>Reach Us</h3>
+        <div class="contact-detail">
+          <i class="fa-solid fa-phone"></i>
+          <div>
+            <div class="label">Phone</div>
+            <div class="value"><a href="tel:+17053094478" class="contact-phone">705-309-4478</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fa-solid fa-location-dot"></i>
+          <div>
+            <div class="label">Location</div>
+            <div class="value">Barrie, Ontario<br><span style="font-size:0.9rem;color:#aaa">Serving Simcoe County & surrounding areas</span></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fa-solid fa-clock"></i>
+          <div>
+            <div class="label">Hours</div>
+            <div class="value">Mon–Fri: 7am–6pm<br>Sat: 8am–4pm<br>Sun: Closed</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <div class="label">Credentials</div>
+            <div class="value">Fully Licensed & Insured<br>WSIB Covered</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form animate animate-delay-2">
+        <h3 style="margin-bottom:1.5rem">Request a Free Estimate</h3>
+        <form id="quoteForm">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" name="phone" placeholder="705-555-0123" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service" name="service">
+              <option value="">— Select a Service —</option>
+              <option value="interior">Interior Painting</option>
+              <option value="exterior">Exterior Painting</option>
+              <option value="commercial">Commercial Painting</option>
+              <option value="color">Color Consulting</option>
+              <option value="other">Other / Multiple</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Project</label>
+            <textarea id="message" name="message" placeholder="Briefly describe your project — size, timeline, any special requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-submit"><i class="fa-solid fa-paper-plane"></i>&nbsp; Send Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-geo">
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <p>&copy; 2026 <strong>Dumex Painting</strong>. All rights reserved. | Barrie, Ontario | <a href="tel:+17053094478">705-309-4478</a></p>
+  <p style="margin-top:0.5rem">Proudly serving Simcoe County with quality craftsmanship since 2003.</p>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+// Mobile nav toggle
+document.getElementById('mobileToggle').addEventListener('click',function(){
+  document.getElementById('navLinks').classList.toggle('active');
+  const icon = this.querySelector('i');
+  icon.classList.toggle('fa-bars');
+  icon.classList.toggle('fa-xmark');
+});
+
+// Close mobile nav on link click
+document.querySelectorAll('#navLinks a').forEach(function(link){
+  link.addEventListener('click',function(){
+    document.getElementById('navLinks').classList.remove('active');
+    const icon = document.querySelector('#mobileToggle i');
+    icon.classList.remove('fa-xmark');
+    icon.classList.add('fa-bars');
+  });
+});
+
+// Form submission
+document.getElementById('quoteForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  alert('Thank you! We\'ll review your request and get back to you within 48 hours. For immediate assistance, call us at 705-309-4478.');
+  this.reset();
+});
+
+// Intersection Observer for scroll animations
+const observerOptions = {threshold:0.15,rootMargin:'0px 0px -50px 0px'};
+const observer = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+},observerOptions);
+
+document.querySelectorAll('.animate').forEach(function(el){
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
